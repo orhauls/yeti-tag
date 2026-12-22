@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yeti Tag</title><style>body{margin:0;background:#16324f;color:#fff;font:18px system-ui,sans-serif}#i{position:fixed;padding:20px}</style></head>
-<body><div id="i"><h1>Yeti Tag</h1><p>Open on Meta Quest and press Enter VR. Push with your hands to move. Grip picks up a blaster, trigger fires. Tap the computer with your hand.</p></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/webxr/VRButton.js"></script>
+<body><div id="i"><h1>Yeti Tag</h1><p>Open on Meta Quest and press Enter VR. Push with your hands to move. Grip picks up a blaster, trigger fires. Tap the computer with your hand.</p><button id="go" style="font-size:32px;padding:20px 40px">Enter VR</button><p id="err">Version 2</p></div>
+<script>const say=m=>document.getElementById("err").textContent=m;addEventListener("error",e=>say("Error: "+(e.message||"could not load "+e.target.src)),true);</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const R=new THREE.WebGLRenderer({antialias:true});R.setSize(innerWidth,innerHeight);R.xr.enabled=true;document.body.append(R.domElement,VRButton.createButton(R));
+const R=new THREE.WebGLRenderer({antialias:true});R.setSize(innerWidth,innerHeight);R.xr.enabled=true;document.body.append(R.domElement);document.getElementById("go").onclick=()=>{if(!navigator.xr)return say("This browser has no VR support");navigator.xr.requestSession("immersive-vr",{optionalFeatures:["local-floor","bounded-floor"]}).then(s=>R.xr.setSession(s)).catch(e=>say("Could not start VR: "+e.message))};
 const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.05,200),rig=new THREE.Group();rig.add(cam);S.add(rig);cam.position.y=1.6;
 S.add(new THREE.HemisphereLight(0xffffff,0x44546a,1.1));
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),box=(w,h,d)=>new THREE.BoxGeometry(w,h,d),ball=r=>new THREE.SphereGeometry(r,14,10),cone=(r,h)=>new THREE.ConeGeometry(r,h,12);
